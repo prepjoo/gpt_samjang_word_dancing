@@ -1,0 +1,28 @@
+{
+  "name": "word-dancing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node verify.mjs && tsc && vite build --base=./ && node offline.mjs",
+    "preview": "vite preview",
+    "test": "vitest run tests/core.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "idb": "^8.0.4",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "fake-indexeddb": "^6.2.9",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

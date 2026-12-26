@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.webm
+*.mp4
+*.zip
+.env*
+.vercel/
