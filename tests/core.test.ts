@@ -79,3 +79,20 @@ test("기기 내 테스트 이벤트", () => {
   expect(readCount("trial_start")).toBe(1);
   expect(readCount("shop_out")).toBe(0);
 });
+import { checkWord, mission, scenes, sentences, slots } from "../src/dancing";
+test("그림 32장과 삼지작법의 두 근거, 네 증명", () => {
+  expect(
+    new Set(scenes.flatMap((_, i) => mission(i).cards.map((x) => x.id))).size,
+  ).toBe(32);
+  expect(slots.map((s) => s.n)).toEqual([1, 2, 3, 3, 2, 3, 3, 1]);
+  for (const board of [
+    [0, 1, 2, 3, 4, 5, 6, 7],
+    [0, 4, 6, 5, 1, 3, 2, 7],
+  ]) {
+    board.forEach((id, i) => expect(checkWord(board, i, id)).toBe(""));
+    expect(checkWord(board, 2, board[5])).toContain("다른 근거");
+    expect(checkWord(board, 1, 8)).toContain("반례");
+    expect(checkWord(board, 1, 9)).toContain("사실");
+  }
+  scenes.forEach((_, i) => expect(new Set(sentences(i)).size).toBe(10));
+});

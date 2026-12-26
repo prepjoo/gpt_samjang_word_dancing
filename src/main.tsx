@@ -35,6 +35,7 @@ import { Guide, titles } from "./Guide";
 import { Talk, privacy } from "./Talk";
 import { Play, games } from "./Play";
 import "./style.css";
+import { Dance, DanceLinks } from "./Dance";
 function Home() {
   return (
     <>
@@ -48,6 +49,7 @@ function Home() {
           <Art key={id} id={id} />
         ))}
       </div>
+      <DanceLinks />
       <section className="daily">
         <b>오늘의 질문</b>
         <h2>{question(today())}</h2>
@@ -341,9 +343,15 @@ function App({ path }: { path: string }) {
     n = Number(route.split("/")[1]),
     day = Number(params.get("day")),
     base = route.split("/")[0],
-    focus = route === "talk" || /^(guide\/[1-7]|play\/[1-3])$/.test(route);
+    focus =
+      route === "image" ||
+      route === "word" ||
+      route === "talk" ||
+      /^(guide\/[1-7]|play\/[1-3])$/.test(route);
   let page;
   if (!route) page = <Home />;
+  else if (route === "image" || route === "word")
+    page = <Dance image={route === "image"} />;
   else if (route === "talk")
     page = (
       <Talk
@@ -355,6 +363,7 @@ function App({ path }: { path: string }) {
     page = (
       <>
         <h2>함께 체험해요</h2>
+        <DanceLinks />
         <button className="primary" onClick={() => go("talk")}>
           30초 말하기
         </button>
@@ -374,6 +383,8 @@ function App({ path }: { path: string }) {
   else if (route === "guide")
     page = (
       <>
+        <h2>웹에서 카드로 놀아요</h2>
+        <DanceLinks />
         <h2>첫날은 24장만 꺼내세요</h2>
         <small>시범 모드 · 누구나 일곱 놀이를 열 수 있어요.</small>
         {!!p.guide.stage && (
